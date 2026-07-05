@@ -1,8 +1,16 @@
 # Interview Scheduler
 
+**Live:** https://shashivanth123.github.io/interview-scheduler/
+**Repo:** https://github.com/Shashivanth123/interview-scheduler
+
 A lightweight, client-side interview scheduler with Day / Week / Month calendar views,
 Google Sign-In, and Firestore storage. Built with plain HTML, CSS, and JavaScript
 using the Firebase compat SDK (no build step required).
+
+> This repo is public, including `js/firebase-config.js` (safe to expose — Firebase
+> web API keys are not secret) and the apply-notification email address hardcoded
+> in `js/opportunities.js`. If you fork this for someone else, replace that email
+> first.
 
 ## Features
 
@@ -188,3 +196,16 @@ firebase deploy
 ```
 
 Remember to add your deployed domain to Firebase Authentication's **Authorized domains** list.
+
+### Currently deployed via GitHub Pages
+
+This app is also live at **https://shashivanth123.github.io/interview-scheduler/**,
+served directly from the `master` branch root of
+[github.com/Shashivanth123/interview-scheduler](https://github.com/Shashivanth123/interview-scheduler)
+via GitHub Pages (Settings → Pages in the repo). To update the live site, just
+push to `master` — Pages rebuilds automatically within a minute or two.
+
+> **Action needed**: add `shashivanth123.github.io` to Firebase Authentication's
+> **Authorized domains** list (Console → Authentication → Settings → Authorized
+> domains) or Google Sign-In will fail on the live URL with an
+> `auth/unauthorized-domain` error.
