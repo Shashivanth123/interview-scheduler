@@ -19,8 +19,13 @@ let unsubscribeApplications = null;
 let appliedOpportunityIds = new Set();
 let oppCurrentUser = null;
 let todayOnlineOnly = false;
+let oppLayout = "list";
+let oppCalendarView = "month";
+let oppCalendarDate = new Date();
 
 const opportunitiesListEl = document.getElementById("opportunities-list");
+const opportunitiesCalendarContainerEl = document.getElementById("opportunities-calendar-container");
+const oppCalendarControlsEl = document.getElementById("opp-calendar-controls");
 const oppCityFilterEl = document.getElementById("opp-city-filter");
 const oppRoleSearchEl = document.getElementById("opp-role-search");
 const oppExpFilterEl = document.getElementById("opp-exp-filter");
@@ -28,6 +33,12 @@ const oppModeFilterEl = document.getElementById("opp-mode-filter");
 const todayOnlineToggleEl = document.getElementById("today-online-toggle");
 const seedOpportunitiesBtn = document.getElementById("seed-opportunities-btn");
 const addOpportunityBtn = document.getElementById("add-opportunity-btn");
+const oppLayoutButtons = document.querySelectorAll(".opp-layout-btn");
+const oppCalendarViewButtons = document.querySelectorAll(".opp-view-btn");
+const oppPrevBtn = document.getElementById("opp-prev-btn");
+const oppNextBtn = document.getElementById("opp-next-btn");
+const oppTodayBtn = document.getElementById("opp-today-btn");
+const oppCurrentRangeEl = document.getElementById("opp-current-range");
 
 const oppModalOverlay = document.getElementById("opportunity-modal");
 const oppModalTitle = document.getElementById("opp-modal-title");
@@ -140,6 +151,21 @@ function renderOpportunityList() {
     return true;
   });
 
+  if (oppLayout === "calendar") {
+    oppCurrentRangeEl.textContent = formatRangeLabel(oppCalendarView, oppCalendarDate);
+    renderCalendar(
+      oppCalendarView,
+      oppCalendarDate,
+      groupOpportunitiesByDate(filtered),
+      opportunitiesCalendarContainerEl,
+      {
+        onDayClick: (date) => openOpportunityModalForNew(date),
+        onEventClick: (item) => handleOpportunityPillClick(item),
+      }
+    );
+    return;
+  }
+
   opportunitiesListEl.innerHTML = "";
 
   if (filtered.length === 0) {
@@ -153,6 +179,27 @@ function renderOpportunityList() {
   }
 
   filtered.forEach((item) => opportunitiesListEl.appendChild(buildOpportunityCard(item)));
+}
+
+function groupOpportunitiesByDate(list) {
+  const map = {};
+  list.forEach((item) => {
+    if (!item.date) return;
+    if (!map[item.date]) map[item.date] = [];
+    map[item.date].push(item);
+  });
+  return map;
+}
+
+function handleOpportunityPillClick(item) {
+  const isOwner = oppCurrentUser && item.createdBy === oppCurrentUser.uid;
+  if (isOwner) {
+    openOpportunityModalForEdit(item);
+  } else if (item.link) {
+    handleApplyClick(item);
+  } else {
+    showToast(`${item.company} — ${item.role} (${item.city})`);
+  }
 }
 
 function buildOpportunityCard(item) {
@@ -253,9 +300,10 @@ function closeOpportunityModal() {
   document.getElementById("opp-id").value = "";
 }
 
-function openOpportunityModalForNew() {
+function openOpportunityModalForNew(prefillDate) {
   opportunityForm.reset();
   document.getElementById("opp-id").value = "";
+  document.getElementById("opp-date").value = prefillDate ? toDateKey(prefillDate) : "";
   document.getElementById("opp-posted").value = toDateKey(new Date());
   oppModalTitle.textContent = "Add Opportunity";
   oppDeleteBtn.classList.add("hidden");
@@ -345,6 +393,47 @@ todayOnlineToggleEl.addEventListener("click", () => {
   todayOnlineOnly = !todayOnlineOnly;
   todayOnlineToggleEl.classList.toggle("active", todayOnlineOnly);
   todayOnlineToggleEl.setAttribute("aria-pressed", String(todayOnlineOnly));
+  renderOpportunityList();
+});
+
+// --- List / Calendar layout toggle ---
+
+oppLayoutButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    oppLayoutButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    oppLayout = btn.dataset.layout;
+
+    const isCalendar = oppLayout === "calendar";
+    opportunitiesListEl.classList.toggle("hidden", isCalendar);
+    opportunitiesCalendarContainerEl.classList.toggle("hidden", !isCalendar);
+    oppCalendarControlsEl.classList.toggle("hidden", !isCalendar);
+    renderOpportunityList();
+  });
+});
+
+oppCalendarViewButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    oppCalendarViewButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    oppCalendarView = btn.dataset.view;
+    renderOpportunityList();
+  });
+});
+
+function shiftOppCalendarDate(direction) {
+  const d = new Date(oppCalendarDate);
+  if (oppCalendarView === "month") d.setMonth(d.getMonth() + direction);
+  else if (oppCalendarView === "week") d.setDate(d.getDate() + 7 * direction);
+  else d.setDate(d.getDate() + direction);
+  oppCalendarDate = d;
+  renderOpportunityList();
+}
+
+oppPrevBtn.addEventListener("click", () => shiftOppCalendarDate(-1));
+oppNextBtn.addEventListener("click", () => shiftOppCalendarDate(1));
+oppTodayBtn.addEventListener("click", () => {
+  oppCalendarDate = new Date();
   renderOpportunityList();
 });
 

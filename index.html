@@ -95,7 +95,30 @@
           <button id="add-opportunity-btn" class="btn btn-primary">+ Add Opportunity</button>
         </div>
 
+        <div class="toolbar">
+          <div class="view-switch">
+            <button class="opp-layout-btn active" data-layout="list">List</button>
+            <button class="opp-layout-btn" data-layout="calendar">Calendar</button>
+          </div>
+
+          <div id="opp-calendar-controls" class="hidden">
+            <div class="view-switch">
+              <button class="opp-view-btn active" data-view="month">Month</button>
+              <button class="opp-view-btn" data-view="week">Week</button>
+              <button class="opp-view-btn" data-view="day">Day</button>
+            </div>
+
+            <div class="nav-controls">
+              <button id="opp-prev-btn" class="btn btn-icon">&#8249;</button>
+              <span id="opp-current-range"></span>
+              <button id="opp-next-btn" class="btn btn-icon">&#8250;</button>
+              <button id="opp-today-btn" class="btn btn-outline">Today</button>
+            </div>
+          </div>
+        </div>
+
         <div id="opportunities-list" class="opportunities-list"></div>
+        <div id="opportunities-calendar-container" class="hidden"></div>
       </div>
     </main>
   </section>

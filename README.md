@@ -133,6 +133,13 @@ on the calendar dashboard.
   interview `date` is today and whose mode is Online — a quick way to see who's
   actually interviewing online today, on top of the other filters. Depends on
   entries having their interview date filled in when added.
+- **List / Calendar layout**: switch Browse Opportunities to "Calendar" to see the
+  shared board (all cities, everyone's entries — not just your own) on the same
+  Month / Week / Day calendar used for personal interviews, grouped by each
+  opportunity's interview date. Click an empty day to add a new opportunity
+  pre-filled with that date; click an existing entry to edit it (if you own it),
+  apply (if it has a link), or see a quick summary otherwise. All existing filters
+  (city, experience, mode, search, Today's Online) still apply in calendar view.
 - **Apply**: click "Apply" on any listing with a link — it opens the link in a
   new tab, flips the button to "Applied ✓", and (once the extension from step 1a
   is installed) sends a confirmation email to `derangulachinnu99@gmail.com`.

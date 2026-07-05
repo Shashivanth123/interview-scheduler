@@ -151,13 +151,27 @@ function renderDayView(container, currentDate, interviewsByDate, callbacks) {
     items.forEach((item) => {
       const row = document.createElement("div");
       row.className = `day-row mode-${(item.mode || "").toLowerCase()}`;
-      row.innerHTML = `
-        <div class="day-row-time">${item.time || "--:--"}</div>
-        <div class="day-row-details">
-          <div class="day-row-title">${item.company} — ${item.role}</div>
-          <div class="day-row-meta">${item.city || ""} • ${item.mode || "Online"} • ${item.status}</div>
-        </div>
-      `;
+
+      const timeEl = document.createElement("div");
+      timeEl.className = "day-row-time";
+      timeEl.textContent = item.time || "--:--";
+
+      const details = document.createElement("div");
+      details.className = "day-row-details";
+
+      const title = document.createElement("div");
+      title.className = "day-row-title";
+      title.textContent = `${item.company} — ${item.role}`;
+
+      const metaParts = [item.city || "", item.mode || "Online", item.experience, item.status].filter(Boolean);
+      const meta = document.createElement("div");
+      meta.className = "day-row-meta";
+      meta.textContent = metaParts.join(" • ");
+
+      details.appendChild(title);
+      details.appendChild(meta);
+      row.appendChild(timeEl);
+      row.appendChild(details);
       row.addEventListener("click", () => callbacks.onEventClick(item));
       wrapper.appendChild(row);
     });

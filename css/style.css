@@ -212,7 +212,9 @@ body {
   overflow: hidden;
 }
 
-.view-btn {
+.view-btn,
+.opp-layout-btn,
+.opp-view-btn {
   background: var(--surface);
   border: none;
   color: var(--text-muted);
@@ -222,13 +224,24 @@ body {
   border-right: 1px solid var(--border);
 }
 
-.view-btn:last-child {
+.view-btn:last-child,
+.opp-layout-btn:last-child,
+.opp-view-btn:last-child {
   border-right: none;
 }
 
-.view-btn.active {
+.view-btn.active,
+.opp-layout-btn.active,
+.opp-view-btn.active {
   background: var(--primary);
   color: #fff;
+}
+
+#opp-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .nav-controls {
