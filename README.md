@@ -129,6 +129,10 @@ on the calendar dashboard.
   Walk-in / Onsite), or search company/role. Click "+ Add Opportunity" to
   contribute one, or "Load Sample Data" to seed a few example entries (one per
   major city) to see the layout populated.
+- **"Today's Online Interviews" toggle**: narrows the board to only entries whose
+  interview `date` is today and whose mode is Online — a quick way to see who's
+  actually interviewing online today, on top of the other filters. Depends on
+  entries having their interview date filled in when added.
 - **Apply**: click "Apply" on any listing with a link — it opens the link in a
   new tab, flips the button to "Applied ✓", and (once the extension from step 1a
   is installed) sends a confirmation email to `derangulachinnu99@gmail.com`.

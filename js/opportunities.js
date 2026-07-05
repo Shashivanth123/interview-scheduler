@@ -18,12 +18,14 @@ let unsubscribeOpportunities = null;
 let unsubscribeApplications = null;
 let appliedOpportunityIds = new Set();
 let oppCurrentUser = null;
+let todayOnlineOnly = false;
 
 const opportunitiesListEl = document.getElementById("opportunities-list");
 const oppCityFilterEl = document.getElementById("opp-city-filter");
 const oppRoleSearchEl = document.getElementById("opp-role-search");
 const oppExpFilterEl = document.getElementById("opp-exp-filter");
 const oppModeFilterEl = document.getElementById("opp-mode-filter");
+const todayOnlineToggleEl = document.getElementById("today-online-toggle");
 const seedOpportunitiesBtn = document.getElementById("seed-opportunities-btn");
 const addOpportunityBtn = document.getElementById("add-opportunity-btn");
 
@@ -124,11 +126,13 @@ function renderOpportunityList() {
   const expFilter = oppExpFilterEl.value;
   const modeFilter = oppModeFilterEl.value;
   const searchTerm = oppRoleSearchEl.value.trim().toLowerCase();
+  const today = toDateKey(new Date());
 
   const filtered = allOpportunities.filter((item) => {
     if (cityFilter && item.city !== cityFilter) return false;
     if (expFilter && item.experience !== expFilter) return false;
     if (modeFilter && item.mode !== modeFilter) return false;
+    if (todayOnlineOnly && (item.date !== today || item.mode !== "Online")) return false;
     if (searchTerm) {
       const haystack = `${item.company || ""} ${item.role || ""}`.toLowerCase();
       if (!haystack.includes(searchTerm)) return false;
@@ -141,7 +145,9 @@ function renderOpportunityList() {
   if (filtered.length === 0) {
     const empty = document.createElement("div");
     empty.className = "opp-empty";
-    empty.textContent = "No opportunities match your filters yet. Try \"Load Sample Data\" or add one.";
+    empty.textContent = todayOnlineOnly
+      ? "No online interviews scheduled for today yet. Add one with today's date and Online mode."
+      : "No opportunities match your filters yet. Try \"Load Sample Data\" or add one.";
     opportunitiesListEl.appendChild(empty);
     return;
   }
@@ -334,6 +340,13 @@ oppDeleteBtn.addEventListener("click", async () => {
 
 [oppCityFilterEl, oppExpFilterEl, oppModeFilterEl].forEach((el) => el.addEventListener("change", renderOpportunityList));
 oppRoleSearchEl.addEventListener("input", renderOpportunityList);
+
+todayOnlineToggleEl.addEventListener("click", () => {
+  todayOnlineOnly = !todayOnlineOnly;
+  todayOnlineToggleEl.classList.toggle("active", todayOnlineOnly);
+  todayOnlineToggleEl.setAttribute("aria-pressed", String(todayOnlineOnly));
+  renderOpportunityList();
+});
 
 seedOpportunitiesBtn.addEventListener("click", async () => {
   if (!oppCurrentUser) return;
